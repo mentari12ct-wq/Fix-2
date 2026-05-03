@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Undangan Pernikahan Premium</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500&family=Pinyon+Script&family=Montserrat&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Montserrat', sans-serif;
+  background:#fdfaf6;
+  color:#333;
+  scroll-behavior:smooth;
+}
+
+/* OPENING 3D */
+.opening{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#111;
+  z-index:9999;
+  display:flex;
+  perspective:1200px;
+  transition:opacity 1s;
+}
+
+.door{
+  width:50%;
+  height:100%;
+  background:linear-gradient(145deg,#d4af37,#f8e6b0);
+  transition:1.8s cubic-bezier(0.77,0,0.175,1);
+  transform-style:preserve-3d;
+  position:relative;
+}
+
+.door::after{
+  content:"";
+  position:absolute;
+  width:10px;
+  height:40px;
+  background:#333;
+  top:50%;
+  transform:translateY(-50%);
+  border-radius:5px;
+}
+
+.left{ transform-origin:left; }
+.left::after{ right:20px; }
+
+.right{ transform-origin:right; }
+.right::after{ left:20px; }
+
+.open .left{ transform:rotateY(-100deg); }
+.open .right{ transform:rotateY(100deg); }
+
+/* HERO */
+.hero{
+  height:100vh;
+  background:url('https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1200') center/cover no-repeat;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  position:relative;
+}
+
+.hero::after{
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+}
+
+.script{
+  font-family:'Pinyon Script';
+  font-size:50px;
+}
+
+.title{
+  font-family:'Playfair Display';
+  font-size:30px;
+}
+
+.btn{
+  margin-top:20px;
+  padding:12px 30px;
+  background:#d4af37;
+  border:none;
+  color:white;
+  border-radius:30px;
+}
+
+/* SECTION */
+.section{
+  padding:80px 20px;
+  text-align:center;
+}
+
+.card{
+  background:white;
+  padding:25px;
+  border-radius:15px;
+  max-width:400px;
+  margin:20px auto;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+.divider{
+  width:60px;
+  height:2px;
+  background:#d4af37;
+  margin:20px auto;
+}
+
+.gallery img{
+  width:90%;
+  max-width:300px;
+  border-radius:15px;
+  margin:10px;
+}
+
+.countdown{
+  font-size:24px;
+  color:#d4af37;
+}
+
+.music{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#d4af37;
+  padding:12px;
+  border-radius:50%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="opening" id="opening">
+  <div class="door left"></div>
+  <div class="door right"></div>
+</div>
+
+<audio id="music" loop>
+<source src="https://cdn.pixabay.com/audio/2022/03/15/audio_115b9b4d42.mp3">
+</audio>
+
+<div class="music" onclick="toggleMusic()">🎵</div>
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="script">The Wedding Of</div>
+    <h1 class="title">Atikah & Taufik</h1>
+    <p id="guest"></p>
+    <button class="btn" onclick="openDoor()">Buka Undangan</button>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Mempelai</h2>
+  <div class="divider"></div>
+
+  <div class="card">
+    <h3>Atikah Salsabila</h3>
+    <p>Putri ke-2 Bapak Sobirin & Ibu Rahmawati</p>
+  </div>
+
+  <div class="card">
+    <h3>Taufik Hidayat</h3>
+    <p>Putra ke-2 Bapak Abun & Ibu ______</p>
+  </div>
+</div>
+
+<div class="section" style="background:#f7f3ec">
+  <h2>Galeri</h2>
+  <div class="divider"></div>
+
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800">
+    <img src="https://images.unsplash.com/photo-1501908734255-16579c18c25f?q=80&w=800">
+  </div>
+</div>
+
+<div class="section">
+  <h2>Countdown</h2>
+  <div class="countdown" id="countdown"></div>
+</div>
+
+<script>
+function openDoor(){
+  const opening = document.getElementById("opening");
+  opening.classList.add("open");
+  document.getElementById("music").play();
+
+  setTimeout(()=>{ opening.style.opacity="0"; },1200);
+  setTimeout(()=>{ opening.style.display="none"; },2200);
+}
+
+function toggleMusic(){
+  let m=document.getElementById("music");
+  m.paused?m.play():m.pause();
+}
+
+var target=new Date("August 1, 2026 00:00:00").getTime();
+
+setInterval(function(){
+  var now=new Date().getTime();
+  var d=target-now;
+
+  if(d<0){
+    document.getElementById("countdown").innerHTML="Acara dimulai";
+    return;
+  }
+
+  var days=Math.floor(d/(1000*60*60*24));
+  var hours=Math.floor((d%(1000*60*60*24))/(1000*60*60));
+  var mins=Math.floor((d%(1000*60*60))/(1000*60));
+
+  document.getElementById("countdown").innerHTML=
+  days+" Hari "+hours+" Jam "+mins+" Menit";
+},1000);
+
+const urlParams=new URLSearchParams(window.location.search);
+const nama=urlParams.get('to');
+
+if(nama){
+  document.getElementById("guest").innerHTML="Kepada Yth: "+decodeURIComponent(nama);
+}
+</script>
+
+</body>
+</html>
